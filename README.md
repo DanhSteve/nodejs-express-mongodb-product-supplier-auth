@@ -1,4 +1,4 @@
-# Supplier & Product Management Website
+# Product and Supplier Management Application with Node.js, Express, MongoDB, and Authentication
 
 ## Overview
 This project is a web application for managing suppliers and products, built with Node.js, Express, MongoDB, and EJS. It provides full CRUD operations for suppliers and products, user authentication, and a user-friendly interface for searching and filtering products.
