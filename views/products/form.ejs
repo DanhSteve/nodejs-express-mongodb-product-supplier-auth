@@ -1,0 +1,38 @@
+
+<% if (errors && errors.length > 0) { %>
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      <% errors.forEach(e => { %>
+        <li><%= e.msg %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<h1><%= product && product._id ? 'Sửa sản phẩm' : 'Thêm sản phẩm' %></h1>
+
+<form action="<%= product && product._id ? '/products/edit/' + product._id : '/products/add' %>" method="POST" novalidate>
+  <div class="mb-3">
+    <label for="name" class="form-label">Tên sản phẩm</label>
+    <input type="text" class="form-control" id="name" name="name" required value="<%= product ? product.name : '' %>" />
+  </div>
+  <div class="mb-3">
+    <label for="price" class="form-label">Giá</label>
+    <input type="number" class="form-control" id="price" name="price" min="0" step="1000" required value="<%= product ? product.price : '' %>" />
+  </div>
+  <div class="mb-3">
+    <label for="quantity" class="form-label">Số lượng</label>
+    <input type="number" class="form-control" id="quantity" name="quantity" min="0" required value="<%= product ? product.quantity : '' %>" />
+  </div>
+  <div class="mb-3">
+    <label for="supplier" class="form-label">Nhà cung cấp</label>
+    <select id="supplier" name="supplier" class="form-select" required>
+      <option value="">-- Chọn nhà cung cấp --</option>
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>" <%= product && product.supplier && product.supplier.toString() === s._id.toString() ? 'selected' : '' %>><%= s.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary"><%= product && product._id ? 'Cập nhật' : 'Thêm' %></button>
+  <a href="/products" class="btn btn-secondary">Hủy</a>
+</form>

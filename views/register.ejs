@@ -1,0 +1,43 @@
+
+<% if (errors && errors.length > 0) { %>
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      <% errors.forEach(e => { %>
+        <li><%= e.msg %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+<% if (success_msg) { %>
+  <div class="alert alert-success"><%= success_msg %></div>
+<% } %>
+<% if (error_msg) { %>
+  <div class="alert alert-danger"><%= error_msg %></div>
+<% } %>
+
+<h1>Đăng ký tài khoản</h1>
+
+<form action="/auth/register" method="POST" novalidate>
+  <div class="mb-3">
+    <label for="username" class="form-label">Tên đăng nhập</label>
+    <input type="text" class="form-control" id="username" name="username" required value="<%= typeof username !== 'undefined' ? username : '' %>" />
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" name="email" required value="<%= typeof email !== 'undefined' ? email : '' %>" />
+  </div>
+  <div class="mb-3">
+    <label for="phone" class="form-label">Số điện thoại</label>
+    <input type="text" class="form-control" id="phone" name="phone" required value="<%= typeof phone !== 'undefined' ? phone : '' %>" />
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">Mật khẩu</label>
+    <input type="password" class="form-control" id="password" name="password" required minlength="6" />
+  </div>
+  <div class="mb-3">
+    <label for="password2" class="form-label">Xác nhận mật khẩu</label>
+    <input type="password" class="form-control" id="password2" name="password2" required minlength="6" />
+  </div>
+  <button type="submit" class="btn btn-primary">Đăng ký</button>
+  <a href="/auth/login" class="btn btn-link">Đã có tài khoản? Đăng nhập</a>
+</form>
